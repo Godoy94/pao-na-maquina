@@ -15,8 +15,8 @@ jobs:
       run:
         working-directory: motor-assistente
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -32,8 +32,8 @@ jobs:
       run:
         working-directory: importador
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -66,8 +66,8 @@ jobs:
     env:
       DATABASE_URL: postgres://pao:pao@localhost:5432/pao_na_maquina
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -83,8 +83,8 @@ jobs:
     name: App React Native (Expo)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       # O app usa o motor compilado (motor-assistente/dist), então compilamos ele antes.
@@ -108,8 +108,8 @@ jobs:
     name: App Ionic + Angular
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - name: Compilar o motor do assistente
