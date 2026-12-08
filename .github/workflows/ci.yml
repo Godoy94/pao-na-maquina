@@ -1,0 +1,129 @@
+# Integração contínua: roda os testes de cada parte do projeto a cada push e pull request.
+# Cada "job" roda em paralelo numa máquina nova do GitHub.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  motor-assistente:
+    name: Motor do assistente
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: motor-assistente
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: motor-assistente/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  importador:
+    name: Importador do PDF
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: importador
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: importador/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # Os testes usam linhas de exemplo: o PDF do livro nunca vai para o repositório.
+      - run: npm test
+
+  backend:
+    name: Back-end (NestJS + Postgres)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: pao
+          POSTGRES_PASSWORD: pao
+          POSTGRES_DB: pao_na_maquina
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pao"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://pao:pao@localhost:5432/pao_na_maquina
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      # No CI não existe dados-privados/, então o banco é semeado com a amostra pública.
+      - run: npm run test:e2e
+
+  react-native:
+    name: App React Native (Expo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # O app usa o motor compilado (motor-assistente/dist), então compilamos ele antes.
+      - name: Compilar o motor do assistente
+        working-directory: motor-assistente
+        run: npm ci && npm run build
+      - name: Instalar dependências
+        working-directory: react-native
+        run: npm ci
+      - name: Lint
+        working-directory: react-native
+        run: npm run lint
+      - name: Checagem de tipos
+        working-directory: react-native
+        run: npm run typecheck
+      - name: Testes
+        working-directory: react-native
+        run: npm test -- --ci
+
+  angular:
+    name: App Ionic + Angular
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Compilar o motor do assistente
+        working-directory: motor-assistente
+        run: npm ci && npm run build
+      - name: Instalar dependências
+        working-directory: angular
+        run: npm ci
+      - name: Lint
+        working-directory: angular
+        run: npm run lint
+      - name: Testes
+        working-directory: angular
+        run: npm test
+      - name: Build
+        working-directory: angular
+        run: npm run build
