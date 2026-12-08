@@ -1,0 +1,16 @@
+# Sobe o Postgres local para o back-end.
+# Uso: docker compose up -d
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: pao
+      POSTGRES_PASSWORD: pao
+      POSTGRES_DB: pao_na_maquina
+    ports:
+      - '5432:5432'
+    volumes:
+      - dados-postgres:/var/lib/postgresql/data
+
+volumes:
+  dados-postgres:
