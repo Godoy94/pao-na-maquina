@@ -32,7 +32,7 @@ flowchart LR
 | `motor-assistente/` | Módulo TypeScript **compartilhado** pelos dois apps: o motor do chat (sem IA externa), funções de tela (filtros, tamanhos, resumo da máquina) e os desenhos SVG do mockup. Tem testes. |
 | `importador/` | Script que lê o PDF e gera o JSON estruturado + um relatório das estranhezas do livro. |
 | `backend/` | API NestJS + Postgres. |
-| `react-native/` | App Expo (Expo Router). |
+| `react-native/` | App Expo (Expo Router). Também gera o APK (`npm run apk`). |
 | `angular/` | App Ionic + Angular (standalone, signals) + Capacitor. |
 | `dados-exemplo/` | Amostra pública com 4 receitas. |
 | `dados-privados/` | **No `.gitignore`.** Coloque aqui o PDF; o importador grava aqui o JSON completo. |
@@ -102,6 +102,23 @@ npx cap sync && npx cap open android
 ```
 
 O endereço da API fica em `angular/src/environments/`.
+
+### 6. Gerar o APK do Android (instalar direto no celular)
+
+O APK embute as receitas dentro do app, então funciona **100% offline**, sem back-end. Se existir `dados-privados/receitas.json`, o APK leva o livro completo; se não existir, leva só a amostra de 4 receitas. Essas receitas ficam num arquivo gerado e ignorado pelo Git (`react-native/src/dados/receitas-embutidas.json`) — nunca vão para o repositório. O app também tenta atualizar pelo back-end, mas se a API estiver fora do ar ele continua mostrando todas as receitas embutidas.
+
+Pré-requisitos: **JDK 17** e o **Android SDK** (platform 37, build-tools 37.0.0, NDK 27.1.12297006), com as variáveis `JAVA_HOME` e `ANDROID_HOME` apontando para eles.
+
+```bash
+cd motor-assistente && npm install && cd ../react-native
+npm install
+npm run apk
+# resultado: react-native/android/app/build/outputs/apk/release/app-release.apk
+```
+
+O APK sai assinado com a chave de debug (basta para instalar no próprio celular, não serve para a Play Store). Para instalar: copie o arquivo para o celular, abra-o e permita "instalar apps de fontes desconhecidas" quando o Android pedir. Android 7.0 ou mais novo.
+
+> **Atenção:** quem tiver o APK completo tem as receitas do livro. Não publique esse arquivo.
 
 ## Decisões
 
