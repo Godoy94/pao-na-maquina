@@ -19,6 +19,7 @@
     "expo-router": "~58.0.34",
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.5",
+    "expo-updates": "~58.0.23",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
@@ -53,7 +54,8 @@
     "pretypecheck": "node scripts/preparar-receitas.js",
     "preweb": "node scripts/preparar-receitas.js",
     "preexport:web": "node scripts/preparar-receitas.js",
-    "apk": "bash scripts/gerar-apk.sh"
+    "apk": "bash scripts/gerar-apk.sh",
+    "atualizar": "node scripts/publicar-atualizacao.js"
   },
   "private": true,
   "jest": {

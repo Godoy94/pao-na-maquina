@@ -9,6 +9,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AvisoDeAtualizacao } from '../componentes/AvisoDeAtualizacao';
 import { ProvedorDeFavoritos } from '../dados/FavoritosContexto';
 import { ProvedorDeReceitas } from '../dados/ReceitasContexto';
 import { cores } from '../tema/cores';
@@ -39,6 +40,7 @@ export default function LayoutRaiz() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="receita/[id]" />
         </Stack>
+        <AvisoDeAtualizacao />
       </ProvedorDeFavoritos>
     </ProvedorDeReceitas>
   );
