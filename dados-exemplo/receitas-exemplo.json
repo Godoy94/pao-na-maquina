@@ -1,0 +1,212 @@
+{
+  "fonte": "Amostra de exemplo (4 receitas) do Livro de receitas para Panificadoras",
+  "geradoEm": "2026-12-07T00:00:00.000Z",
+  "receitas": [
+    {
+      "id": "pao-branco-tradicional",
+      "nome": "Pão Branco Tradicional",
+      "ciclo": "Ciclo Normal ou Sanduíche",
+      "categoria": "paes",
+      "gruposIngredientes": [
+        {
+          "rotulo": "Ingredientes para pães de 450g",
+          "tamanho": "450 g",
+          "parte": null,
+          "itens": [
+            "2/3 copo de água",
+            "1 colher (sopa) de margarina",
+            "1 colher (chá) de sal",
+            "1 colher (sopa) de leite em pó",
+            "1 colher de sopa de açúcar",
+            "2 copos de farinha de trigo especial",
+            "1 colher (chá) de fermento biológico seco instantâneo."
+          ]
+        },
+        {
+          "rotulo": "Ingredientes para pães de 600g",
+          "tamanho": "600 g",
+          "parte": null,
+          "itens": [
+            "1 copo de água",
+            "1 colher (sopa) de margarina",
+            "1 ½ colher (chá) de sal",
+            "1 colher (sopa) de leite em pó",
+            "2 colheres (sopa) de açúcar",
+            "3 copos de farinha de trigo especial",
+            "2 colheres (chá) de fermento biológico seco instantâneo."
+          ]
+        },
+        {
+          "rotulo": "Ingredientes para pães de 900g",
+          "tamanho": "900 g",
+          "parte": null,
+          "itens": [
+            "1 1/3 copo de água",
+            "1 ½ colher (sopa) de margarina",
+            "1 ½ colher (chá) de sal",
+            "4 colheres (sopa) de leite em pó",
+            "2 colheres (sopa) de açúcar",
+            "4 copos de farinha de trigo especial",
+            "2 colheres (chá) de fermento biológico seco instantâneo."
+          ]
+        }
+      ],
+      "passos": [
+        "Retirar a forma de assar de dentro da Panificadora.",
+        "Adicionar todos os ingredientes na ordem acima.",
+        "Recolocar a forma de assar na Panificadora.",
+        "Escolher o Ciclo: Pressionar o botão OPÇÕES: 1 (normal) ou 11 (sanduíche).",
+        "Selecionar o tamanho do pão: Pressionar o botão QUANTIDADE DA MASSA e escolher a opção I (para pães 700g) ou II (para pães de 900g).",
+        "Fechar a tampa.",
+        "Pressionar o botão INICIAR / PARAR."
+      ],
+      "observacoes": [],
+      "maquina": {
+        "opcoes": "1 (normal) ou 11 (sanduíche)",
+        "quantidadeMassa": "escolher a opção I (para pães 700g) ou II (para pães de 900g)",
+        "cor": null
+      },
+      "tags": [
+        "tamanho-450g",
+        "tamanho-600g",
+        "tamanho-900g"
+      ],
+      "pagina": 4
+    },
+    {
+      "id": "pao-rapido-de-banana",
+      "nome": "Pão Rápido de Banana",
+      "ciclo": "Ciclo Rápido",
+      "categoria": "paes",
+      "gruposIngredientes": [
+        {
+          "rotulo": "Ingredientes para pães de 600 g",
+          "tamanho": "600 g",
+          "parte": null,
+          "itens": [
+            "1 copo de banana amassada",
+            "1 copo de açúcar mascavo",
+            "2 ovos",
+            "4 colheres (sopa) de óleo",
+            "1/4 copo de leite",
+            "1 colher (chá) de bicarbonato",
+            "1 colher (chá) de canela em pó",
+            "2 copos de farinha de trigo",
+            "1 colher (chá) de fermento em pó"
+          ]
+        }
+      ],
+      "passos": [
+        "Retirar a forma de assar de dentro da Panificadora.",
+        "Adicionar todos os ingredientes na ordem acima.",
+        "Recolocar a forma de assar na Panificadora.",
+        "Pressionar o botão OPÇÕES: 10 (bolo).",
+        "Pressionar o botão COR e escolher as opções: Clara, Média ou Escura.",
+        "Fechar a tampa.",
+        "Pressionar o botão INICIAR / PARAR."
+      ],
+      "observacoes": [
+        "Dica: Se preferir, adicione ½ copo de nozes picadas."
+      ],
+      "maquina": {
+        "opcoes": "10 (bolo)",
+        "quantidadeMassa": null,
+        "cor": "Clara, Média ou Escura"
+      },
+      "tags": [
+        "rapido",
+        "tamanho-600g"
+      ],
+      "pagina": 24
+    },
+    {
+      "id": "pao-de-banana-aveia-e-castanha",
+      "nome": "Pão de Banana, Aveia e Castanha",
+      "ciclo": "Ciclo Normal",
+      "categoria": "paes",
+      "gruposIngredientes": [
+        {
+          "rotulo": "Ingredientes para pães de 600 g",
+          "tamanho": "600 g",
+          "parte": null,
+          "itens": [
+            "1 copo de banana nanica amassada",
+            "2 ovos",
+            "3 colheres (sopa) de margarina",
+            "1 copo de açúcar mascavo",
+            "½ copo de castanha-do-Pará triturada",
+            "1 copo de aveia",
+            "1 ½ copo de farinha de trigo",
+            "½ colher (chá) de sal",
+            "1 colher (chá) de canela em pó",
+            "1 colher (chá) de bicarbonato",
+            "1 colher (sopa) de fermento químico"
+          ]
+        }
+      ],
+      "passos": [
+        "Retirar a forma de assar de dentro da Panificadora.",
+        "Adicionar todos os ingredientes na ordem acima.",
+        "Recolocar a forma de assar na Panificadora.",
+        "Pressionar o botão OPÇÕES: 1 (normal).",
+        "Pressionar o botão QUANTIDADE DA MASSA e escolher a opção I (para pães de 700g)",
+        "Pressionar o botão COR e escolher as opções: Clara, Média ou Escura.",
+        "Fechar a tampa.",
+        "Pressionar o botão INICIAR / PARAR."
+      ],
+      "observacoes": [],
+      "maquina": {
+        "opcoes": "1 (normal)",
+        "quantidadeMassa": "escolher a opção I (para pães de 700g)",
+        "cor": "Clara, Média ou Escura"
+      },
+      "tags": [
+        "tamanho-600g"
+      ],
+      "pagina": 24
+    },
+    {
+      "id": "bolo-de-chocolate",
+      "nome": "Bolo de Chocolate",
+      "ciclo": "Ciclo Rápido",
+      "categoria": "bolos",
+      "gruposIngredientes": [
+        {
+          "rotulo": "Ingredientes para pães de 600g",
+          "tamanho": "600 g",
+          "parte": null,
+          "itens": [
+            "6 colheres (sopa) de margarina",
+            "2 ovos",
+            "1 copo de açúcar",
+            "3/4 copo de leite",
+            "2 copos de farinha de trigo",
+            "2 colheres (chá) de fermento químico",
+            "3/4 copo de chocolate ou achocolatado",
+            "1 pitada de sal"
+          ]
+        }
+      ],
+      "passos": [
+        "Retirar a forma de assar de dentro da Panificadora.",
+        "Adicionar todos os ingredientes na ordem acima.",
+        "Recolocar a forma de assar na Panificadora.",
+        "Pressionar o botão OPÇÕES: 4 (Rápido).",
+        "Pressionar o botão COR e escolher as opções: Clara, Média ou Escura.",
+        "Fechar a tampa.",
+        "Pressionar o botão INICIAR / PARAR."
+      ],
+      "observacoes": [],
+      "maquina": {
+        "opcoes": "4 (Rápido)",
+        "quantidadeMassa": null,
+        "cor": "Clara, Média ou Escura"
+      },
+      "tags": [
+        "rapido",
+        "tamanho-600g"
+      ],
+      "pagina": 37
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Conteúdo do livro (direitos autorais): nunca vai para o repositório
+dados-privados/
+*.pdf
+
+node_modules/
+dist/
+coverage/
+.angular/
+.expo/
+www/
+*.log
+.env
+.DS_Store
+.env.local
+expo-env.d.ts
+*.tsbuildinfo
+capturas/

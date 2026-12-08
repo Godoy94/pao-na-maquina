@@ -1,0 +1,22 @@
+{
+  "name": "@pao-na-maquina/motor-assistente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motor do assistente de receitas: busca offline, sem IA externa, s\u00f3 com as receitas do livro.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepare": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "module": "dist/index.js",
+  "files": [
+    "dist"
+  ]
+}
