@@ -120,6 +120,33 @@ O APK sai assinado com a chave de debug (basta para instalar no próprio celular
 
 > **Atenção:** quem tiver o APK completo tem as receitas do livro. Não publique esse arquivo.
 
+### 7. Atualizações pelo ar (EAS Update)
+
+O APK do React Native verifica atualizações a cada vez que abre (`checkAutomatically: ON_LOAD`). Se houver uma nova, ela é baixada em segundo plano, aparece o aviso "Nova versão baixada" (com o botão "Aplicar agora") e ela passa a valer na próxima abertura, com o aviso "Nova versão aplicada". Ninguém precisa receber APK novo.
+
+- **Projeto Expo:** `@godoy94/pao-na-maquina` (https://expo.dev/accounts/godoy94/projects/pao-na-maquina).
+- **Canal:** `production`. **Runtime version:** política `appVersion`, ou seja, igual ao `version` do `app.json` (hoje `1.1.0`). Uma atualização só chega em APKs com a mesma versão.
+
+**O que vai pelo ar (sem APK novo):** telas, estilos, lógica em TypeScript/JavaScript, o motor do assistente, textos, imagens importadas pelo código e **as receitas embutidas** (o `receitas-embutidas.json` vai dentro do pacote da atualização).
+
+**O que exige gerar um APK novo:** ícone e splash, permissões, nome ou pacote do app, qualquer biblioteca com código nativo (instalar ou atualizar), e a versão do Expo/React Native. Nesses casos aumente `version` (e `android.versionCode`) no `app.json`, gere o APK (`npm run apk`) e distribua — quem estiver com a versão antiga não recebe a atualização da versão nova.
+
+**Como publicar uma atualização** (rode numa máquina que tenha `dados-privados/receitas.json`, para as 100 receitas irem junto):
+
+```bash
+cd react-native
+npx eas-cli login                 # só na primeira vez (ou use a variável EXPO_TOKEN)
+npx eas-cli update --channel production --environment production --message "Descreva a mudança"
+```
+
+Atalho que já prepara as receitas e **se recusa a publicar sem o livro completo** (para não trocar as 100 receitas por 4 sem querer):
+
+```bash
+npm run atualizar -- "Descreva a mudança"
+```
+
+> As receitas completas ficam no pacote da atualização, guardado na sua conta Expo (privada). Elas continuam fora do GitHub. O token da Expo nunca deve ser colocado no repositório.
+
 ## Decisões
 
 - **Sem PDF nem receitas no Git.** O livro tem direitos autorais, então `dados-privados/` e `*.pdf` estão no `.gitignore`. O back-end semeia com o arquivo completo quando ele existe na sua máquina e, senão, com a amostra pública — por isso o CI roda sem o livro.
