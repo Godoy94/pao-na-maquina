@@ -1,0 +1,74 @@
+<ion-content>
+  <div class="pagina">
+    <div class="topo">
+      @if (categoria()) {
+      <button class="botao-redondo" type="button" aria-label="Todas as categorias" (click)="categoria.set(null)">
+        <app-icone nome="back" cor="#3B2618" />
+      </button>
+      }
+      <div class="titulos">
+        <h1 class="serifa">{{ titulo() }}</h1>
+        <p>Receitas do livro da panificadora</p>
+      </div>
+      <button
+        class="botao-redondo"
+        type="button"
+        aria-label="Escolher categoria"
+        (click)="mostrarCategorias.set(!mostrarCategorias())"
+      >
+        <app-icone nome="sliders" cor="#3B2618" />
+      </button>
+    </div>
+
+    <label class="campo-busca">
+      <app-icone nome="search" cor="#7E6653" [tamanho]="20" />
+      <input
+        type="search"
+        [placeholder]="'Buscar em ' + titulo() + '...'"
+        [ngModel]="busca()"
+        (ngModelChange)="busca.set($event)"
+      />
+    </label>
+
+    @if (mostrarCategorias()) {
+    <div class="linha-de-chips">
+      @for (c of categorias; track c.id) {
+      <button type="button" class="chip" [class.ativo]="categoria() === c.id" (click)="alternar(categoria, c.id)">
+        {{ c.nome }}
+      </button>
+      }
+    </div>
+    }
+
+    <div class="linha-de-chips">
+      <button type="button" class="chip" [class.ativo]="!tag()" (click)="tag.set(null)">Todos</button>
+      @for (f of filtrosDeDieta; track f.tag) {
+      <button type="button" class="chip" [class.ativo]="tag() === f.tag" (click)="alternar(tag, f.tag)">
+        {{ f.nome }}
+      </button>
+      }
+    </div>
+
+    <div class="linha-de-chips">
+      <span class="rotulo">Tamanho:</span>
+      @for (t of tamanhosDisponiveis; track t) {
+      <button type="button" class="chip" [class.ativo]="tamanho() === t" (click)="alternar(tamanho, t)">{{ t }}</button>
+      }
+    </div>
+
+    <p class="contagem">
+      Mostrando <strong>{{ lista().length }}</strong> {{ lista().length === 1 ? 'receita' : 'receitas' }} · A–Z
+    </p>
+
+    <div class="lista">
+      @for (receita of lista(); track receita.id) {
+      <app-cartao-receita [receita]="receita" />
+      } @empty {
+      <p class="vazio">
+        @if (carregando()) { Carregando receitas... } @else { Nenhuma receita com esses filtros. Que tal perguntar ao
+        <a routerLink="/abas/assistente">assistente</a>? }
+      </p>
+      }
+    </div>
+  </div>
+</ion-content>

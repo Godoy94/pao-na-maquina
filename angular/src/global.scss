@@ -1,0 +1,157 @@
+/*
+ * Estilos globais do app. As cores são as mesmas do mockup aprovado
+ * (common.css) e do app React Native (src/tema/cores.ts).
+ */
+
+/* CSS que o Ionic precisa */
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+
+/* Fontes empacotadas junto com o app (funcionam offline) */
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/fraunces/700.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/800.css';
+@import '@fontsource/nunito/900.css';
+
+:root {
+  --fundo: #fbf5ea;
+  --fundo2: #f6ebd8;
+  --cartao: #ffffff;
+  --tinta: #3b2618;
+  --suave: #7e6653;
+  --linha: #eedfc9;
+  --destaque: #c25a1c;
+  --destaque-escuro: #8e3f10;
+  --destaque-claro: #fbe7d3;
+  --marrom: #6b4226;
+  --marrom-escuro: #4a2c18;
+  --salvia: #5e7a45;
+  --salvia-clara: #e6eeda;
+  --salvia-escura: #3f5a2a;
+  --bege: #f6eee1;
+  --sombra: 0 4px 12px rgba(90, 55, 25, 0.08);
+
+  /* Variáveis do próprio Ionic */
+  --ion-background-color: var(--fundo);
+  --ion-text-color: var(--tinta);
+  --ion-font-family: 'Nunito', system-ui, sans-serif;
+  --ion-color-primary: #c25a1c;
+}
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.serifa {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+}
+
+/* Área com espaçamento padrão das telas */
+.pagina {
+  padding: 22px 22px 32px;
+}
+
+/* "Badge": ciclo, tamanhos, tags */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--destaque-claro);
+  color: var(--destaque-escuro);
+  white-space: nowrap;
+  &.bege {
+    background: var(--bege);
+    color: var(--marrom);
+  }
+  &.salvia {
+    background: var(--salvia-clara);
+    color: var(--salvia-escura);
+  }
+}
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Botão de filtro em pílula */
+.chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--cartao);
+  border: 1.5px solid var(--linha);
+  font: 800 14px 'Nunito', sans-serif;
+  color: var(--tinta);
+  &.ativo {
+    background: var(--destaque);
+    border-color: var(--destaque);
+    color: #fff;
+  }
+}
+.linha-de-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* Campo de busca */
+.campo-busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 18px;
+  background: var(--cartao);
+  border: 1.5px solid var(--linha);
+  box-shadow: var(--sombra);
+  input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: 600 16px 'Nunito', sans-serif;
+    color: var(--tinta);
+    &::placeholder {
+      color: var(--suave);
+    }
+  }
+}
+
+/* Botão quadrado arredondado (voltar, filtros, favoritar) */
+.botao-redondo {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--cartao);
+  border: 1.5px solid var(--linha);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sombra);
+  flex-shrink: 0;
+}
+
+.titulo-secao {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 21px;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}

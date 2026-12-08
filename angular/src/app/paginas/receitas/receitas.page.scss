@@ -1,0 +1,9 @@
+.pagina { display: flex; flex-direction: column; gap: 12px; }
+.topo { display: flex; align-items: center; gap: 14px; }
+.titulos { flex: 1; }
+h1 { font-size: 28px; margin: 0; }
+.titulos p { margin: 0; color: var(--suave); font-size: 14px; }
+.rotulo { font-weight: 800; font-size: 14px; color: var(--marrom); }
+.contagem { margin: 0; font-weight: 800; font-size: 14px; strong { font-weight: 900; } }
+.lista { display: flex; flex-direction: column; gap: 12px; }
+.vazio { text-align: center; color: var(--suave); margin-top: 24px; a { color: var(--destaque); } }

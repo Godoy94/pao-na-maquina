@@ -1,0 +1,118 @@
+<ion-content>
+  @if (receita(); as r) {
+  <div class="capa" [style.background]="capa()!.fundo">
+    <div class="botoes-capa">
+      <button class="botao-redondo" type="button" aria-label="Voltar" (click)="voltar()">
+        <app-icone nome="back" cor="#3B2618" />
+      </button>
+      <div class="direita">
+        <button class="botao-redondo" type="button" aria-label="Compartilhar" (click)="compartilhar()">
+          <app-icone nome="share" cor="#3B2618" />
+        </button>
+        <button
+          class="botao-redondo"
+          type="button"
+          [attr.aria-label]="favorito() ? 'Tirar dos favoritos' : 'Salvar nos favoritos'"
+          (click)="alternarFavorito()"
+        >
+          <app-icone nome="heart" cor="#C25A1C" [preenchido]="favorito()" />
+        </button>
+      </div>
+    </div>
+    <div class="desenho" [innerHTML]="capa()!.desenho | svgSeguro"></div>
+  </div>
+
+  <div class="corpo">
+    <h1 class="serifa">{{ r.nome }}</h1>
+    <div class="selos">
+      @if (r.ciclo) {
+      <span class="selo">{{ r.ciclo }}</span>
+      }
+      <span class="selo bege">{{ nomeDaCategoria(r.categoria) }}</span>
+    </div>
+
+    @if (tamanhos().length > 1) {
+    <div class="segmentado" role="tablist">
+      @for (t of tamanhos(); track t) {
+      <button
+        type="button"
+        role="tab"
+        [class.ativo]="t === tamanho()"
+        [attr.aria-selected]="t === tamanho()"
+        (click)="trocarTamanho(t)"
+      >
+        {{ t }}
+      </button>
+      }
+    </div>
+    }
+
+    <div class="linha-titulo">
+      <h2 class="titulo-secao">Ingredientes{{ tamanho() ? ' · ' + tamanho() : '' }}</h2>
+      <span class="contador">{{ marcados().size }} de {{ totalItens() }} separados</span>
+    </div>
+
+    <div class="cartao">
+      @for (grupo of grupos(); track $index; let g = $index) {
+      <!-- Mostra o cabeçalho quando há mais de uma lista (ex.: Massa e Cobertura). -->
+      @if (grupos().length > 1 || !grupo.tamanho) {
+      <p class="rotulo-grupo">{{ grupo.parte ?? grupo.rotulo }}</p>
+      } @for (item of grupo.itens; track $index; let i = $index) {
+      <label class="item" [class.feito]="marcados().has(g + '-' + i)">
+        <input type="checkbox" [checked]="marcados().has(g + '-' + i)" (change)="marcar(g + '-' + i)" />
+        <span class="caixa">
+          @if (marcados().has(g + '-' + i)) {
+          <app-icone nome="check" cor="#fff" [tamanho]="16" />
+          }
+        </span>
+        <span class="texto">{{ item }}</span>
+      </label>
+      } }
+    </div>
+
+    <section class="maquina">
+      <div class="linha-titulo">
+        <span class="titulo-maquina"><app-icone nome="spark" cor="#FBE7D3" [tamanho]="20" /> Na máquina</span>
+        <span class="conforme">conforme o livro</span>
+      </div>
+      <div class="botoes-maquina">
+        @for (item of maquina(); track item.titulo) {
+        <div class="botao-maquina">
+          <span class="titulo-botao">{{ item.titulo }}</span>
+          <span class="valor-botao">{{ item.valor }}</span>
+          @if (item.detalhe) {
+          <span class="detalhe-botao">{{ item.detalhe }}</span>
+          }
+        </div>
+        }
+      </div>
+    </section>
+
+    <div class="linha-titulo">
+      <h2 class="titulo-secao">Modo de preparo</h2>
+      <span class="contador">{{ r.passos.length }} passos</span>
+    </div>
+    <ol class="passos">
+      @for (passo of r.passos; track $index) {
+      <li><span class="numero">{{ $index + 1 }}</span><span>{{ passo }}</span></li>
+      }
+    </ol>
+
+    @if (r.observacoes.length > 0) {
+    <div class="dicas">
+      <strong>Dicas do livro</strong>
+      @for (o of r.observacoes; track $index) {
+      <p>{{ o }}</p>
+      }
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="pagina">
+    <button class="botao-redondo" type="button" aria-label="Voltar" (click)="voltar()">
+      <app-icone nome="back" cor="#3B2618" />
+    </button>
+    <h1 class="serifa">{{ carregando() ? 'Carregando...' : 'Receita não encontrada' }}</h1>
+  </div>
+  }
+</ion-content>

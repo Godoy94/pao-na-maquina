@@ -1,0 +1,71 @@
+<div class="topo">
+  <span class="avatar-grande"><app-icone nome="spark" cor="#fff" [tamanho]="26" /></span>
+  <div>
+    <h1 class="serifa">Assistente de receitas</h1>
+    <p class="status">● Responde com o livro da panificadora</p>
+  </div>
+</div>
+
+<ion-content>
+  <div class="conversa">
+    <div class="aviso">
+      <app-icone nome="book" cor="#3F5A2A" [tamanho]="16" /> As respostas vêm só do livro de receitas.
+    </div>
+
+    @for (m of mensagens(); track m.id) { @if (m.autor === 'usuario') {
+    <div class="balao-usuario">{{ m.trechos[0].texto }}</div>
+    } @else {
+    <div class="linha-assistente">
+      <span class="avatar"><app-icone nome="spark" cor="#fff" [tamanho]="16" /></span>
+      <div class="balao-assistente">
+        <p>
+          @for (t of m.trechos; track $index) { @if (t.negrito) {
+          <strong>{{ t.texto }}</strong>
+          } @else { {{ t.texto }} } }
+        </p>
+        @for (e of m.receitas ?? []; track e.receita.id) {
+        <a class="cartao" [routerLink]="['/receita', e.receita.id]">
+          <app-ilustracao
+            [tipo]="ilustracaoDaReceita(e.receita)"
+            [tom]="tomDaReceita(e.receita)"
+            [tamanho]="52"
+            [raio]="12"
+          />
+          <div class="meio">
+            <strong class="serifa">{{ e.receita.nome }}</strong>
+            <span class="meta">{{ e.receita.ciclo ?? 'Ciclo não informado' }}</span>
+            @if (e.ingredientesEncontrados.length > 0) {
+            <span class="leva">Leva {{ e.ingredientesEncontrados.join(' e ') }}</span>
+            }
+          </div>
+          <span class="seta"><app-icone nome="chev" cor="#3B2618" [tamanho]="16" /></span>
+        </a>
+        }
+      </div>
+    </div>
+    } }
+  </div>
+</ion-content>
+
+<div class="rodape">
+  <div class="sugestoes">
+    @for (s of sugestoes; track s) {
+    <button type="button" class="sugestao" (click)="enviar(s)">{{ s }}</button>
+    }
+  </div>
+  <form class="campo" (ngSubmit)="enviar(pergunta())">
+    <app-icone nome="spark" cor="#7E6653" [tamanho]="18" />
+    <input
+      #campo
+      name="pergunta"
+      placeholder="Pergunte sobre as receitas..."
+      aria-label="Pergunta para o assistente"
+      autocomplete="off"
+      [ngModel]="pergunta()"
+      (ngModelChange)="pergunta.set($event)"
+    />
+    <button type="submit" class="enviar" aria-label="Enviar pergunta">
+      <app-icone nome="send" cor="#fff" [tamanho]="20" />
+    </button>
+  </form>
+</div>

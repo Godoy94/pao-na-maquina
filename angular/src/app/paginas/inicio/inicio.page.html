@@ -1,0 +1,66 @@
+<ion-content>
+  <div class="pagina">
+    <div class="marca">
+      <app-ilustracao tipo="pao" tom="dourado" [tamanho]="38" [raio]="11" />
+      <span>Pão na Máquina</span>
+    </div>
+
+    <h1 class="serifa ola">Olá! 👋</h1>
+    <h1 class="serifa pergunta">O que vamos assar hoje?</h1>
+
+    <form class="campo-busca" (ngSubmit)="buscar()">
+      <app-icone nome="search" cor="#7E6653" [tamanho]="20" />
+      <input
+        name="busca"
+        type="search"
+        placeholder="Buscar receita ou ingrediente..."
+        aria-label="Buscar receita ou ingrediente"
+        [ngModel]="busca()"
+        (ngModelChange)="busca.set($event)"
+      />
+    </form>
+
+    <section class="heroi">
+      <div class="heroi-texto">
+        <span class="etiqueta"><app-icone nome="spark" cor="#FBE7D3" [tamanho]="14" /> ASSISTENTE DE RECEITAS</span>
+        <h2 class="serifa">Tem alguma coisa na geladeira?</h2>
+        <p>Pergunte no chat e receba receitas do livro para a sua panificadora.</p>
+        <a class="botao-heroi" routerLink="/abas/assistente">
+          Conversar com o assistente <app-icone nome="chev" cor="#8E3F10" [tamanho]="18" />
+        </a>
+      </div>
+      <div class="maquina" [innerHTML]="desenhoMaquina | svgSeguro"></div>
+    </section>
+
+    <div class="linha-titulo">
+      <h2 class="titulo-secao">Categorias</h2>
+      <a routerLink="/abas/receitas" class="ver-todas">Ver todas</a>
+    </div>
+    <div class="categorias">
+      @for (c of categorias; track c.id) {
+      <a class="categoria" routerLink="/abas/receitas" [queryParams]="{ categoria: c.id }">
+        <app-ilustracao [tipo]="c.ilustracao" [tom]="c.tom" [tamanho]="60" [largura]="96" [raio]="14" />
+        <span>{{ c.nome }}</span>
+      </a>
+      }
+    </div>
+
+    @if (destaque(); as receita) {
+    <h2 class="titulo-secao destaque-titulo">Destaque do dia</h2>
+    <a class="destaque" [routerLink]="['/receita', receita.id]">
+      <app-ilustracao [tipo]="ilustracaoDestaque()!.tipo" [tom]="ilustracaoDestaque()!.tom" [tamanho]="84" />
+      <div class="destaque-meio">
+        <span class="selo-destaque"
+          ><app-icone nome="star" cor="#fff" [tamanho]="12" [preenchido]="true" /> DESTAQUE</span
+        >
+        <h3 class="serifa">{{ receita.nome }}</h3>
+        @if (receita.ciclo) {
+        <span class="selo">{{ receita.ciclo }}</span>
+        } @if (ilustracaoDestaque()!.tamanhos) {
+        <span class="selo bege">{{ ilustracaoDestaque()!.tamanhos }}</span>
+        }
+      </div>
+    </a>
+    }
+  </div>
+</ion-content>
