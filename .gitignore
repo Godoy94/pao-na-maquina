@@ -15,3 +15,11 @@ www/
 expo-env.d.ts
 *.tsbuildinfo
 capturas/
+
+# App React Native: receitas embutidas (geradas por scripts/preparar-receitas.js), projeto Android gerado e chaves
+react-native/src/dados/receitas-embutidas.json
+react-native/android/
+react-native/ios/
+react-native/*.keystore
+*.keystore
+*.jks

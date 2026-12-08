@@ -4,50 +4,43 @@
  */
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Receita } from '@pao-na-maquina/motor-assistente';
-import { baixarDoServidor, lerDoCache, receitasDeExemplo, type OrigemDosDados } from './api';
+import { baixarDoServidor, lerDoCache, mesclar, receitasEmbutidas, type OrigemDosDados } from './api';
 
 interface EstadoReceitas {
   receitas: Receita[];
   carregando: boolean;
-  origem: OrigemDosDados | null;
+  origem: OrigemDosDados;
   buscarPorId: (id: string) => Receita | undefined;
 }
 
 const ReceitasContexto = createContext<EstadoReceitas | null>(null);
 
 export function ProvedorDeReceitas({ children }: { children: ReactNode }) {
-  const [receitas, setReceitas] = useState<Receita[]>([]);
-  const [origem, setOrigem] = useState<OrigemDosDados | null>(null);
-  const [carregando, setCarregando] = useState(true);
+  // Já começa com as receitas embutidas: o app abre completo, sem esperar rede.
+  const [receitas, setReceitas] = useState<Receita[]>(receitasEmbutidas);
+  const [origem, setOrigem] = useState<OrigemDosDados>('embutido');
 
   useEffect(() => {
     let ativo = true; // evita atualizar o estado se o componente sair da tela
 
-    async function carregar() {
+    async function atualizar() {
       const doCache = await lerDoCache().catch(() => null);
       if (doCache && ativo) {
-        setReceitas(doCache);
+        setReceitas(mesclar(receitasEmbutidas(), doCache));
         setOrigem('cache');
-        setCarregando(false);
       }
       try {
         const doServidor = await baixarDoServidor();
         if (ativo) {
-          setReceitas(doServidor);
+          setReceitas(mesclar(receitasEmbutidas(), doServidor));
           setOrigem('servidor');
         }
       } catch {
-        // Sem internet ou back-end desligado: se não havia cache, usa o exemplo.
-        if (!doCache && ativo) {
-          setReceitas(receitasDeExemplo());
-          setOrigem('exemplo');
-        }
-      } finally {
-        if (ativo) setCarregando(false);
+        // Sem internet ou back-end desligado: tudo bem, seguimos com o que já temos.
       }
     }
 
-    carregar();
+    atualizar();
     return () => {
       ativo = false;
     };
@@ -55,8 +48,9 @@ export function ProvedorDeReceitas({ children }: { children: ReactNode }) {
 
   const buscarPorId = (id: string) => receitas.find((r) => r.id === id);
 
+  // "carregando" fica sempre falso: as receitas embutidas já estão na tela.
   return (
-    <ReceitasContexto.Provider value={{ receitas, carregando, origem, buscarPorId }}>
+    <ReceitasContexto.Provider value={{ receitas, carregando: false, origem, buscarPorId }}>
       {children}
     </ReceitasContexto.Provider>
   );
